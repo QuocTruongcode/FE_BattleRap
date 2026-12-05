@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Header, HeroBanner, Sidebar } from '../components/layout';
 import { VideoGrid } from '../components/video';
 import { RAGChatBot } from '../components/RAGChatBot';
@@ -26,6 +26,7 @@ const getSuggestionText = (suggestion) => {
 
 export default function Home() {
     const [searchQuery, setSearchQuery] = useState('');
+    const [videoSortMode, setVideoSortMode] = useState('latest');
     const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
     const [isChatbotOpen, setIsChatbotOpen] = useState(false);
     const chatbotWidgetRef = useRef(null);
@@ -142,6 +143,21 @@ export default function Home() {
         },
         staleTime: Infinity,
     });
+    const sortedVideos = useMemo(() => videos
+        .map((video, index) => ({ video, index }))
+        .sort((first, second) => {
+            const firstValue = videoSortMode === 'featured'
+                ? Number(first.video.views)
+                : new Date(first.video.uploadedAt ?? first.video.createdAt ?? 0).getTime();
+            const secondValue = videoSortMode === 'featured'
+                ? Number(second.video.views)
+                : new Date(second.video.uploadedAt ?? second.video.createdAt ?? 0).getTime();
+            const firstSortValue = Number.isFinite(firstValue) ? firstValue : 0;
+            const secondSortValue = Number.isFinite(secondValue) ? secondValue : 0;
+
+            return secondSortValue - firstSortValue || first.index - second.index;
+        })
+        .map(({ video }) => video), [videoSortMode, videos]);
     const {
         topBattlers,
         isLoading: isRankingLoading,
@@ -214,7 +230,7 @@ export default function Home() {
     }, []);
 
     return (
-        // console.log("Check videos: ", videos),
+        console.log("Check videos: ", videos),
         <div className="home-container">
             <Header
                 onSearch={handleSearch}
@@ -238,8 +254,10 @@ export default function Home() {
                     ) : (
                         <>
                             <HeroBanner
-                                videos={videos.slice(0, 10)}
+                                videos={sortedVideos.slice(0, 10)}
                                 onVideoSelect={openWatch}
+                                sortMode={videoSortMode}
+                                onSortModeChange={setVideoSortMode}
                             />
                             <RankingTopTen
                                 battlers={topBattlers}
@@ -247,7 +265,7 @@ export default function Home() {
                                 error={rankingError}
                             />
                             <VideoGrid
-                                videos={videos}
+                                videos={sortedVideos}
                                 searchQuery={searchQuery}
                                 onVideoSelect={openWatch}
                             />

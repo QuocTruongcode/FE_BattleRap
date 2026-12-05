@@ -4,7 +4,12 @@ import PreviewVideo from '../video/PreviewVideo';
 import './HeroBanner.css';
 const ROTATION_INTERVAL = 15000;
 
-export default function HeroBanner({ videos = [], onVideoSelect }) {
+export default function HeroBanner({
+    videos = [],
+    onVideoSelect,
+    sortMode = 'latest',
+    onSortModeChange,
+}) {
     const featuredVideos = videos.slice(0, 10);
     const [selectedIndex, setSelectedIndex] = useState(0);
     const playlistRef = useRef(null);
@@ -133,7 +138,16 @@ export default function HeroBanner({ videos = [], onVideoSelect }) {
             )}
             <div className="hero-banner__bottom-row">
                 <div className="hero-banner__content" aria-live="polite">
-                    <p className="hero-banner__eyebrow">Trận đấu nổi bật</p>
+                    <button
+                        className="hero-banner__eyebrow"
+                        type="button"
+                        aria-pressed={sortMode === 'featured'}
+                        onClick={() => onSortModeChange?.(
+                            sortMode === 'latest' ? 'featured' : 'latest'
+                        )}
+                    >
+                        Trận đấu {sortMode === 'latest' ? 'mới nhất' : 'nổi bật'}
+                    </button>
                     <h1 className="hero-banner__title">{activeVideo.title || 'Video chưa có tiêu đề'}</h1>
                     <button
                         className="hero-banner__watch-button"

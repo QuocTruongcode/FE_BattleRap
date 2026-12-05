@@ -72,12 +72,27 @@
 }
 
 .hero-banner__eyebrow {
+    display: block;
     margin: 0 0 12px;
+    padding: 0;
+    border: 0;
+    background: transparent;
     color: rgba(255, 255, 255, 0.78);
     font-size: 0.85rem;
     font-weight: 700;
     letter-spacing: 0.12em;
     text-transform: uppercase;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.hero-banner__eyebrow:hover {
+    color: #fff;
+}
+
+.hero-banner__eyebrow:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 4px;
 }
 
 .hero-banner__title {
