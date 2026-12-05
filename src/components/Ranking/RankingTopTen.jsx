@@ -15,7 +15,7 @@ export default function RankingTopTen({ battlers = [], isLoading = false, error 
     }
 
     if (error) {
-        return <p className="ranking-top-ten__status ranking-top-ten__status--error" role="alert">{error.message}</p>;
+        return <p className="ranking-top-ten__status ranking-top-ten__status--error" role="alert">{"Lỗi kết nối"}</p>;
     }
 
     if (battlers.length === 0) {

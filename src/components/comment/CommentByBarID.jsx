@@ -130,7 +130,7 @@ export default function CommentByBarID({ barID, barTime, onJoinComments }) {
 
             {commentsError && (
                 <p className="video-comments__error" role="alert">
-                    {commentsError.message || 'Không thể tải bình luận.'}
+                    {'Không thể tải bình luận.'}
                 </p>
             )}
 

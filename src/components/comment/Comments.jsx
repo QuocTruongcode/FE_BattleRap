@@ -843,7 +843,7 @@ export default function Comments({
 
             {(commentsError || submitError) && (
                 <p className="video-comments__error" role="alert">
-                    {submitError || commentsError.message || 'Không thể tải bình luận.'}
+                    {'Không thể tải bình luận.'}
                 </p>
             )}
             {isLoading ? (

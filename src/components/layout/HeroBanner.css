@@ -210,7 +210,7 @@
         top: 12px;
         right: auto;
         left: 50%;
-        width: min(calc(100% - 24px), 480px);
+        width: min(calc(100% - 0px), 480px);
         height: auto;
         aspect-ratio: 16 / 9;
         object-fit: contain;

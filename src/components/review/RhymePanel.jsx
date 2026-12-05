@@ -119,7 +119,7 @@ export default function RhymePanel({ videoId, onClose }) {
                 {isLoading ? (
                     <p>Đang phân tích vần...</p>
                 ) : error ? (
-                    <p className="is-error">{error.message || 'Không thể tải kết quả gieo vần.'}</p>
+                    <p className="is-error">{'Không thể tải kết quả gieo vần.'}</p>
                 ) : html ? (
                     <div className="watch-rhyme-result">{renderRhymeHtml(html)}</div>
                 ) : (

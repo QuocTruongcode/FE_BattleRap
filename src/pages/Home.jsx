@@ -231,8 +231,8 @@ export default function Home() {
                     ) : isError ? (
                         <section className="home-video-status home-video-error" role="alert">
                             <h2>Không tải được dữ liệu video</h2>
-                            <p>{error?.message || 'Không kết nối được API backend.'}</p>
-                            <p>Hãy chạy backend trước: <code>cd Backend &amp;&amp; npm run dev</code></p>
+                            <p>{'Không kết nối được API backend.'}</p>
+                            {/* <p>Hãy chạy backend trước: <code>cd Backend &amp;&amp; npm run dev</code></p> */}
                             <button type="button" onClick={() => refetch()}>Thử lại</button>
                         </section>
                     ) : (
